@@ -1,0 +1,28 @@
+name: Build DSLuaDecompiler
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Compile executable
+        run: dotnet publish DSLuaDecompiler/DSLuaDecompiler.csproj -c Release -r win-x64 --self-contained true -o Build
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: DSLuaDecompiler-Windows
+          path: Build/
